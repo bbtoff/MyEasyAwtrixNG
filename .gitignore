@@ -3,3 +3,7 @@
 *_tmp.*
 sauvegardes/
 hub.key
+*.apk
+*.jks
+cle-android/
+sortie/

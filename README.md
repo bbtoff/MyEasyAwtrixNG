@@ -3,14 +3,15 @@
 </p>
 
 <p align="center">
-  <b>L'appli Windows qui rend les horloges AWTRIX NG amusantes pour tout le monde.</b><br>
-  On la lance, elle trouve l'horloge, on choisit ce qu'elle affiche. C'est tout.
+  <b>Les applis Windows et Android qui rendent les horloges AWTRIX NG amusantes pour tout le monde.</b><br>
+  On ouvre, l'horloge est trouvée, on choisit ce qu'elle affiche. C'est tout.
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇️ Télécharger l'appli</b></a> &nbsp;·&nbsp;
+  <a href="../../releases/latest"><b>⬇️ Télécharger</b></a> &nbsp;·&nbsp;
   <a href="#-la-vidéo"><b>Voir la vidéo</b></a> &nbsp;·&nbsp;
-  <a href="#-premiers-pas">Premiers pas</a> &nbsp;·&nbsp;
+  <a href="#-lappli-android-pour-toute-la-famille"><b>L'appli Android</b></a> &nbsp;·&nbsp;
+  <a href="#-premiers-pas-sur-windows">Premiers pas</a> &nbsp;·&nbsp;
   <a href="#-tout-ce-quelle-sait-faire">Tout ce qu'elle sait faire</a> &nbsp;·&nbsp;
   <a href="#-pour-les-curieux">Pour les curieux</a> &nbsp;·&nbsp;
   <a href="#-un-exemple--les-horloges-damaury-et-de-camille">Un exemple</a>
@@ -32,7 +33,7 @@ Deux horloges à LED, deux cadeaux : une pour **Amaury**, fan de Formule 1, de l
   <img src="images/univers.gif" alt="À gauche, trois horloges : Formule 1, ESTAC et Rocket League. À droite, trois horloges : cheval au galop, saut d'obstacles et licorne" width="100%">
 </p>
 
-## ✨ L'appli en images
+## ✨ L'appli Windows en images
 
 <p align="center">
   <img src="images/visite.gif" alt="Visite animée des principales pages de l'appli" width="88%">
@@ -67,7 +68,41 @@ Quatorze modèles prêts à l'emploi, à personnaliser : chiffres, couleurs, fon
 | 🌙 **Programmer** | Lumière douce la nuit, réveil en douceur, écran éteint, messages à heure fixe. |
 | ↩️ **Revenir en arrière** | Une copie avant chaque changement, un bouton « Annuler » et « Remettre comme au départ ». |
 
-## 👟 Premiers pas
+## 📱 L'appli Android, pour toute la famille
+
+L'appli Windows sert à tout préparer. L'appli Android, volontairement plus simple, sert **au quotidien** : trois écrans, de gros boutons, et ce que montre l'horloge en direct.
+
+<p align="center">
+  <img src="images/android.gif" alt="Trois téléphones : enlever une animation, envoyer « À table ! » aux deux horloges, lancer un minuteur de dix minutes" width="100%">
+</p>
+
+<p align="center"><a href="video/Appli-Android-pour-les-parents.mp4"><b>▶️ Voir la vidéo de l'appli Android</b></a></p>
+
+<p align="center"><sub>56 secondes pour voir tout ce que les parents peuvent faire, en musique.</sub></p>
+
+| | |
+|---|---|
+| 🖼️ **Choisir ce qui passe** | Un interrupteur par animation, et un appui sur son nom pour la voir tout de suite. |
+| 💬 **Envoyer un message** | « À table ! », « Bravo ! », « Je t'aime »… en un geste, ou un mot écrit soi-même. Les messages tout prêts se modifient. |
+| ✨ **Attirer l'œil** | Flash, arc-en-ciel, chenille, vague ou cœurs juste avant le message, avec un petit son si on veut. |
+| 🌙 **Passer une nuit douce** | La lumière baisse le soir et remonte le matin. On peut aussi régler la luminosité ou éteindre l'écran. |
+| ⏲️ **Lancer un minuteur** | 5, 10, 20 ou 30 minutes affichées sur l'horloge, qui sonne à la fin, même téléphone éteint. |
+| ↩️ **Réparer une bêtise** | « Remettre comme au départ », et même « Revenir juste avant » si on a changé d'avis. |
+
+**Chacun son accès.** À la première ouverture, on dit qui utilise le téléphone :
+
+| | Parents | Enfant |
+|---|:---:|:---:|
+| Horloges | Toutes, ensemble ou une par une | Seulement la sienne |
+| Animations, luminosité, minuteur, retour au départ | ✅ | ✅ |
+| Messages et effets | ✅ | — |
+| Nuit douce, écran éteint | ✅ | — |
+
+Un code à 4 chiffres, choisi par les parents, est demandé pour quitter l'accès d'un enfant.
+
+**L'installer :** ouvre **MyEasyAwtrixNG-1.0.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
+
+## 👟 Premiers pas, sur Windows
 
 1. Télécharge **MyEasyAwtrixNG** depuis la [dernière version](../../releases/latest). C'est un seul fichier, rien à installer.
 2. Double-clique dessus. Windows peut afficher un avertissement, car l'appli n'est pas signée : « Informations complémentaires », puis « Exécuter quand même ».
@@ -84,20 +119,24 @@ Elle affiche **AP MODE** et attend qu'on lui donne le nouveau Wi-Fi. Une fiche �
 
 **Il faut** Windows 10 ou 11 et une horloge qui tourne sous **AWTRIX NG**. C'est la seule condition : le modèle d'horloge n'a pas d'importance, l'appli lit elle-même la taille de l'écran.
 
-**Compiler** ne demande rien à installer, le compilateur fourni avec Windows suffit :
+**Compiler l'appli Windows** ne demande rien à installer, le compilateur fourni avec Windows suffit :
 
 ```bat
 src\compiler.cmd
 ```
 
+**Compiler l'appli Android** demande un JDK 17 et les outils officiels d'Android (plateforme 36 et build-tools 36), sans Gradle ni bibliothèque : `bash android/compiler.sh`.
+
 | Dossier | Contenu |
 |---|---|
 | [`src/`](src) | Le code de l'appli (C#, WPF) |
 | [`src/base/`](src/base) | L'état de départ de chaque horloge, intégré à l'appli |
+| [`android/`](android) | L'appli Android (Java et une page web embarquée) et ses essais |
 | [`images/`](images) | Les animations de cette page |
-| [`video/`](video) | Les deux vidéos |
+| [`video/`](video) | Les trois vidéos |
 | [`fiches/`](fiches) | Les fiches Wi-Fi à imprimer |
 
+- **L'appli Android ne parle qu'aux horloges de la maison.** Elle refuse les adresses d'Internet et les réglages importants de l'horloge (Wi-Fi, mise à jour, redémarrage).
 - **Tout vit dans l'horloge.** L'appli y dépose de petits programmes Berry : horloges, programmation et résultats continuent sans l'ordinateur.
 - **L'état de départ est retrouvé par le nom de l'horloge** (`AwtrixNG-Amaury`, `AwtrixNG-Camille`). Pour une autre horloge, on le choisit dans l'onglet Sauvegardes.
 - **Les résultats** viennent d'ESPN et de Jolpica, des services gratuits qui peuvent avoir du retard ou s'arrêter un jour.
