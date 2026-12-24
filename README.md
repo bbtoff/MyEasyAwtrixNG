@@ -76,7 +76,7 @@ L'appli Windows sert à tout préparer. L'appli Android, volontairement plus sim
   <img src="images/android.gif" alt="Trois téléphones : enlever une animation, envoyer « À table ! » aux deux horloges, lancer un minuteur de dix minutes" width="100%">
 </p>
 
-<p align="center"><a href="video/Appli-Android-pour-les-parents.mp4"><b>▶️ Voir la vidéo de l'appli Android</b></a></p>
+https://github.com/user-attachments/assets/db35693d-57f3-4b87-9e59-2324a7ab4fc9
 
 <p align="center"><sub>56 secondes pour voir tout ce que les parents peuvent faire, en musique.</sub></p>
 
