@@ -100,7 +100,7 @@ namespace MonHorloge
 
         // ---------- recherche ----------
         readonly List<Clock> known = new List<Clock>();
-        const string AppTitle = "MyEasyAwtrixNG 1.14";
+        const string AppTitle = "MyEasyAwtrixNG 1.0";
         void ShowFinder(bool search = true)
         {
             live.Stop(); clock = null; Title = AppTitle; playing.Clear(); nav++; status = null;
