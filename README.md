@@ -10,6 +10,7 @@
 <p align="center">
   <a href="../../releases/latest"><b>⬇️ Télécharger</b></a> &nbsp;·&nbsp;
   <a href="#-la-vidéo"><b>Voir la vidéo</b></a> &nbsp;·&nbsp;
+  <a href="#-awtrix-ng-cest-quoi-">AWTRIX NG, c'est quoi ?</a> &nbsp;·&nbsp;
   <a href="#-lappli-android-pour-toute-la-famille"><b>L'appli Android</b></a> &nbsp;·&nbsp;
   <a href="#-premiers-pas-sur-windows">Premiers pas</a> &nbsp;·&nbsp;
   <a href="#-tout-ce-quelle-sait-faire">Tout ce qu'elle sait faire</a> &nbsp;·&nbsp;
@@ -32,6 +33,24 @@ Deux horloges à LED, deux cadeaux : une pour **Amaury**, fan de Formule 1, de l
 <p align="center">
   <img src="images/univers.gif" alt="À gauche, trois horloges : Formule 1, ESTAC et Rocket League. À droite, trois horloges : cheval au galop, saut d'obstacles et licorne" width="100%">
 </p>
+
+## 💡 AWTRIX NG, c'est quoi ?
+
+Une horloge à LED, c'est un petit ordinateur avec un écran de gros pixels. **AWTRIX NG est le logiciel qui la fait fonctionner**, un peu comme Android sur un téléphone. On l'installe à la place du logiciel d'origine, et l'horloge devient un petit écran qui affiche ce qu'on veut : l'heure, des animations, des messages, des infos de la maison.
+
+- **Il est gratuit** pour un usage personnel. Il est créé par Stephan Mühl (Blueforcer), et c'est le successeur d'AWTRIX 3.
+- **Il marche tout seul.** Pas de compte à créer, pas de cloud : tout reste dans l'horloge, chez soi.
+- **Il fonctionne sur plusieurs horloges** : les Ulanzi TC001 et TC002, et celles qu'on fabrique soi-même avec une puce ESP32.
+
+**Et MyEasyAwtrixNG, alors ?** AWTRIX NG a déjà sa propre page de réglages, très complète, mais pensée pour les bricoleurs. MyEasyAwtrixNG est une télécommande toute simple par-dessus : elle ne le remplace pas, elle le rend facile.
+
+| | Son rôle |
+|---|---|
+| 🟧 **L'horloge** | L'objet, avec ses LED |
+| 🧠 **AWTRIX NG** | Le logiciel dans l'horloge, qui affiche tout |
+| 🎮 **MyEasyAwtrixNG** | L'appli Windows ou Android, pour choisir quoi afficher |
+
+Ton horloge n'a pas encore AWTRIX NG ? Il s'installe avec un câble USB, en suivant [le guide officiel](https://blueforcer.github.io/awtrix-ng/) (en anglais). L'installation remplace le logiciel d'origine : le guide explique comment en garder une copie avant.
 
 ## ✨ L'appli Windows en images
 
@@ -106,7 +125,7 @@ Un code à 4 chiffres, choisi par les parents, est demandé pour quitter l'accè
 
 1. Télécharge **MyEasyAwtrixNG** depuis la [dernière version](../../releases/latest). C'est un seul fichier, rien à installer.
 2. Double-clique dessus. Windows peut afficher un avertissement, car l'appli n'est pas signée : « Informations complémentaires », puis « Exécuter quand même ».
-3. Ton horloge doit tourner sous **AWTRIX NG**. L'ordinateur et l'horloge doivent être sur le même réseau. Choisis ton horloge et amuse-toi !
+3. Ton horloge doit tourner sous **[AWTRIX NG](#-awtrix-ng-cest-quoi-)**. L'ordinateur et l'horloge doivent être sur le même réseau. Choisis ton horloge et amuse-toi !
 
 ### 📶 L'horloge change de maison ?
 
