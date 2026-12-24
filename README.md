@@ -3,18 +3,26 @@
 </p>
 
 <p align="center">
-  <b>L'appli Windows qui rend les horloges Ulanzi TC001 amusantes pour tout le monde.</b><br>
+  <b>L'appli Windows qui rend les horloges AWTRIX NG amusantes pour tout le monde.</b><br>
   On la lance, elle trouve l'horloge, on choisit ce qu'elle affiche. C'est tout.
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><b>⬇️ Télécharger l'appli</b></a> &nbsp;·&nbsp;
+  <a href="#-la-vidéo"><b>Voir la vidéo</b></a> &nbsp;·&nbsp;
   <a href="#-premiers-pas">Premiers pas</a> &nbsp;·&nbsp;
   <a href="#-tout-ce-quelle-sait-faire">Tout ce qu'elle sait faire</a> &nbsp;·&nbsp;
   <a href="#-pour-les-curieux">Pour les curieux</a>
 </p>
 
 ---
+
+## 🎬 La vidéo
+
+<p align="center">
+  <a href="video/MyEasyAwtrixNG-presentation.mp4"><img src="images/video.jpg" alt="Lire la vidéo de présentation" width="88%"></a><br>
+  <sub>47 secondes, en musique. Clique sur l'image pour la lancer.</sub>
+</p>
 
 ## 🎁 L'histoire
 
@@ -63,14 +71,14 @@ Quatorze modèles prêts à l'emploi, à personnaliser : chiffres, couleurs, fon
 
 1. Télécharge **MyEasyAwtrixNG** depuis la [dernière version](../../releases/latest). C'est un seul fichier, rien à installer.
 2. Double-clique dessus. Windows peut afficher un avertissement, car l'appli n'est pas signée : « Informations complémentaires », puis « Exécuter quand même ».
-3. L'ordinateur et l'horloge doivent être sur le même réseau. Choisis ton horloge et amuse-toi !
+3. Ton horloge doit tourner sous **AWTRIX NG**. L'ordinateur et l'horloge doivent être sur le même réseau. Choisis ton horloge et amuse-toi !
 
 > [!TIP]
 > Une bêtise ? Le bouton **Annuler** est toujours en haut à droite, et l'onglet **Sauvegardes** permet de tout **remettre comme au départ** en un clic.
 
 ## 🔧 Pour les curieux
 
-**Il faut** Windows 10 ou 11 et une horloge Ulanzi TC001 sous AWTRIX NG.
+**Il faut** Windows 10 ou 11 et une horloge qui tourne sous **AWTRIX NG**. C'est la seule condition : le modèle d'horloge n'a pas d'importance, l'appli lit elle-même la taille de l'écran.
 
 **Compiler** ne demande rien à installer, le compilateur fourni avec Windows suffit :
 
@@ -92,7 +100,7 @@ src\compiler.cmd
 ---
 
 <p align="center">
-  <sub>Projet familial, sans lien avec Ulanzi, AWTRIX, la Formule 1, l'ESTAC ou Rocket League.<br>Fait avec ❤️ pour Amaury et Camille.</sub>
+  <sub>Projet familial, sans lien avec AWTRIX, la Formule 1, l'ESTAC ou Rocket League.<br>Fait avec ❤️ pour Amaury et Camille.</sub>
 </p>
 
 <p align="center"><img src="images/pomme.gif" alt="Un cheval qui réclame une friandise" width="300"></p>
