@@ -11,6 +11,7 @@
   <a href="../../releases/latest"><b>⬇️ Télécharger</b></a> &nbsp;·&nbsp;
   <a href="#-la-vidéo"><b>Voir la vidéo</b></a> &nbsp;·&nbsp;
   <a href="#-awtrix-ng-cest-quoi-">AWTRIX NG, c'est quoi ?</a> &nbsp;·&nbsp;
+  <a href="#️-des-gif-et-tes-propres-vidéos">GIF et vidéos</a> &nbsp;·&nbsp;
   <a href="#-lappli-android-pour-toute-la-famille"><b>L'appli Android</b></a> &nbsp;·&nbsp;
   <a href="#-premiers-pas-sur-windows">Premiers pas</a> &nbsp;·&nbsp;
   <a href="#-windows-ou-android--laquelle-pour-quoi-">Windows ou Android ?</a> &nbsp;·&nbsp;
@@ -95,6 +96,32 @@ Quatorze modèles prêts à l'emploi, à personnaliser : chiffres, couleurs, fon
 <p align="center">
   <img src="images/effets.gif" alt="Dix-huit effets lumineux animés, du feu de camp à la pluie de code" width="88%">
 </p>
+
+## 🎞️ Des GIF, et tes propres vidéos
+
+Une vidéo du téléphone, un GIF trouvé en ligne, une photo : l'appli Windows les transforme en animation à la taille de l'horloge.
+
+<p align="center">
+  <img src="images/convertisseur.gif" alt="À gauche, une vidéo de fusée avec un cadre jaune à placer. À droite, le même passage affiché sur l'horloge" width="100%">
+</p>
+
+### Convertir une vidéo, en trois étapes
+
+1. **Choisis la partie à garder.** Le cadre jaune a déjà la forme de l'écran : déplace-le, zoome, puis règle le début et la durée (jusqu'à 30 secondes).
+2. **Choisis la qualité.** *Léger* pour une animation plus longue, *Équilibré* pour la plupart des cas, *Belle qualité* pour un clip court et fluide.
+3. **Vérifie et envoie.** L'aperçu montre le résultat sur les LED, et la jauge dit si ça rentre. Trop lourd ? Le bouton « Ajuster pour que ça rentre » s'en occupe. On peut aussi enregistrer le GIF sur l'ordinateur.
+
+### D'où viennent les images ?
+
+| | |
+|---|---|
+| 📁 **De l'ordinateur** | Vidéos (MP4, MOV, AVI…), GIF et photos. On peut les déposer directement dans la fenêtre. |
+| 🔗 **D'un lien** | Colle le lien d'une vidéo publique YouTube ou TikTok, ou d'un GIF GIPHY. |
+| 🔎 **De la recherche** | Tape « fusée » ou « cheval » : l'appli cherche des icônes, des animations plein écran et des vidéos YouTube. |
+| 🖼️ **De la galerie AWTRIX** | Les GIF partagés par la communauté, en ne montrant que ceux qui conviennent à ton écran. |
+
+> [!NOTE]
+> Les icônes s'ajoutent sans compte. Pour ajouter les animations plein écran de la galerie, il faut une clé gratuite, à créer une seule fois sur [awtrix.de](https://awtrix.de). Pour YouTube et TikTok, l'appli propose d'installer un outil libre et gratuit ; certains sites peuvent bloquer le téléchargement. Prends de préférence tes propres vidéos, ou celles que tu as le droit de réutiliser.
 
 ## 🚀 Tout ce que l'appli Windows sait faire
 
