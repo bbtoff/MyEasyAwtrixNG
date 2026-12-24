@@ -100,7 +100,7 @@ L'appli Windows sert à tout préparer. L'appli Android, volontairement plus sim
 
 Un code à 4 chiffres, choisi par les parents, est demandé pour quitter l'accès d'un enfant.
 
-**L'installer :** ouvre **MyEasyAwtrixNG-1.0.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
+**L'installer :** ouvre **MyEasyAwtrixNG-1.0.1.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
 
 ## 👟 Premiers pas, sur Windows
 

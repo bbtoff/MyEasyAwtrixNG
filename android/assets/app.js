@@ -13,7 +13,10 @@ function inter(nom,on,f){const b=el('button',{class:'sw',role:'switch','aria-che
 const attente={};let numero=0;
 function fini(id,code,corps){const a=attente[id];delete attente[id];if(a)a({code,corps})}
 const WIFI="Le téléphone n'est pas en Wi-Fi. Connecte-le au Wi-Fi de la maison.";
-async function brut(h,m,c,corps,type,delai){const r=await new Promise(ok=>{const id=++numero;attente[id]=ok;Pont.demande(id,h.host,m,V1+c,type||'application/json',corps==null?null:b64(corps),delai||9000)});
+// L'horloge a peu de memoire : une demande a la fois, et on insiste un peu si elle en manque
+const files={};
+function brut(h,m,c,corps,type,delai){const f=async()=>{for(let k=0;;k++)try{return await une(h,m,c,corps,type,delai)}catch(e){if(e.code!=507||k==4||m=='PUT'&&c.startsWith('apps/script/'))throw e;await pause(500+400*k)}},p=(files[h.host]||Promise.resolve()).then(f,f);files[h.host]=p.catch(()=>{});return p}
+async function une(h,m,c,corps,type,delai){const r=await new Promise(ok=>{const id=++numero;attente[id]=ok;Pont.demande(id,h.host,m,V1+c,type||'application/json',corps==null?null:b64(corps),delai||9000)});
  if(r.code>=200&&r.code<300)return octets(r.corps);if(r.code==-2)throw new Souci(WIFI,-2);if(r.code==-3)throw new Souci('Action non autorisée dans cette appli.',-3);if(r.code<0)throw new Souci(h.nom+' ne répond pas. Vérifie que l\'horloge est allumée.',-1);
  if(r.code==401)throw new Souci('L\'horloge '+h.nom+' est protégée par un mot de passe.',401);if(r.code==507)throw new Souci('L\'horloge '+h.nom+' manque de mémoire en ce moment. Réessaie dans une minute.',507);throw new Souci('L\'horloge '+h.nom+' a refusé ('+r.code+').',r.code)}
 const lit=async(h,c)=>JSON.parse(dec(await brut(h,'GET',c))),dis=(h,m,c,o)=>brut(h,m,c,o===undefined?null:enc(JSON.stringify(o)));
@@ -21,7 +24,7 @@ const script=async(h,n)=>{try{return dec(await brut(h,'GET','apps/script/'+n))}c
 // L'horloge a besoin de memoire pour installer un programme : passer a l'ecran suivant et reessayer
 async function installe(h,n,t){for(let k=0;;k++){try{const r=JSON.parse(dec(await brut(h,'PUT','apps/script/'+n,enc(t),'text/plain',20000)));if(r.error)throw new Souci('L\'horloge '+h.nom+' n\'a pas accepté ce changement.',0);return}catch(e){if(e.code!=507||k==5)throw e;await dis(h,'POST','apps/next');await pause(1500)}}}
 async function retire(h,n){try{await dis(h,'DELETE','apps/'+n)}catch(e){if(e.code!=404)throw e}}
-async function icone(h,n){const r=await new Promise(ok=>{const id=++numero;attente[id]=ok;Pont.demande(id,h.host,'GET','/ICONS/'+encodeURIComponent(n),'',null,15000)});if(r.code!=200)throw new Souci('Image illisible sur '+h.nom+'.',r.code);return r.corps}
+function icone(h,n){const f=async()=>{for(let k=0;;k++){const r=await new Promise(ok=>{const id=++numero;attente[id]=ok;Pont.demande(id,h.host,'GET','/ICONS/'+encodeURIComponent(n),'',null,15000)});if(r.code==200)return r.corps;if(r.code!=507||k==4)throw new Souci('Image illisible sur '+h.nom+'.',r.code);await pause(500+400*k)}},p=(files[h.host]||Promise.resolve()).then(f,f);files[h.host]=p.catch(()=>{});return p}
 // ----- memoire du telephone -----
 let M={role:null,horloges:[],code:null,phrases:null};try{Object.assign(M,JSON.parse(Pont.lit('reglages')||'{}'))}catch(e){}
 const garde=()=>{if(!Pont.ecrit('reglages',JSON.stringify({...M,horloges:M.horloges.map(({uid,host,hote,nom})=>({uid,host,hote,nom}))})))throw new Souci('Le téléphone n\'a plus de place pour enregistrer.',0)};
