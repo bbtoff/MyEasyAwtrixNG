@@ -19,10 +19,9 @@
 
 ## 🎬 La vidéo
 
-<p align="center">
-  <a href="video/MyEasyAwtrixNG-presentation.mp4"><img src="images/video.jpg" alt="Lire la vidéo de présentation" width="88%"></a><br>
-  <sub>47 secondes, en musique. Clique sur l'image pour la lancer.</sub>
-</p>
+https://github.com/user-attachments/assets/4da25bc8-59e5-44f5-a209-01be8968178d
+
+<p align="center"><sub>47 secondes, en musique : pense à activer le son.</sub></p>
 
 ## 🎁 L'histoire
 
