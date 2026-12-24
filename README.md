@@ -176,7 +176,7 @@ https://github.com/user-attachments/assets/db35693d-57f3-4b87-9e59-2324a7ab4fc9
 
 Un code à 4 chiffres, choisi par les parents, est demandé pour quitter l'accès d'un enfant.
 
-**L'installer :** ouvre **MyEasyAwtrixNG-1.0.1.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
+**L'installer :** ouvre **MyEasyAwtrixNG-1.0.2.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
 
 ## 👟 Premiers pas, sur Windows
 
