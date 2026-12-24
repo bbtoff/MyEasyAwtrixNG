@@ -73,6 +73,10 @@ Quatorze modèles prêts à l'emploi, à personnaliser : chiffres, couleurs, fon
 2. Double-clique dessus. Windows peut afficher un avertissement, car l'appli n'est pas signée : « Informations complémentaires », puis « Exécuter quand même ».
 3. Ton horloge doit tourner sous **AWTRIX NG**. L'ordinateur et l'horloge doivent être sur le même réseau. Choisis ton horloge et amuse-toi !
 
+### 📶 L'horloge change de maison ?
+
+Elle affiche **AP MODE** et attend qu'on lui donne le nouveau Wi-Fi. Une fiche à imprimer explique tout, étape par étape et en images : **[les fiches Wi-Fi d'Amaury et de Camille (PDF)](fiches/Fiches-Wi-Fi-Amaury-et-Camille.pdf)**. Pour une autre horloge, les étapes sont les mêmes, seul le nom du réseau à rejoindre change.
+
 > [!TIP]
 > Une bêtise ? Le bouton **Annuler** est toujours en haut à droite, et l'onglet **Sauvegardes** permet de tout **remettre comme au départ** en un clic.
 
@@ -91,6 +95,8 @@ src\compiler.cmd
 | [`src/`](src) | Le code de l'appli (C#, WPF) |
 | [`src/base/`](src/base) | L'état de départ de chaque horloge, intégré à l'appli |
 | [`images/`](images) | Les animations de cette page |
+| [`video/`](video) | Les deux vidéos |
+| [`fiches/`](fiches) | Les fiches Wi-Fi à imprimer |
 
 - **Tout vit dans l'horloge.** L'appli y dépose de petits programmes Berry : horloges, programmation et résultats continuent sans l'ordinateur.
 - **L'état de départ est retrouvé par le nom de l'horloge** (`AwtrixNG-Amaury`, `AwtrixNG-Camille`). Pour une autre horloge, on le choisit dans l'onglet Sauvegardes.
