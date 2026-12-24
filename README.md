@@ -13,7 +13,7 @@
   <a href="#-awtrix-ng-cest-quoi-">AWTRIX NG, c'est quoi ?</a> &nbsp;·&nbsp;
   <a href="#-lappli-android-pour-toute-la-famille"><b>L'appli Android</b></a> &nbsp;·&nbsp;
   <a href="#-premiers-pas-sur-windows">Premiers pas</a> &nbsp;·&nbsp;
-  <a href="#-tout-ce-quelle-sait-faire">Tout ce qu'elle sait faire</a> &nbsp;·&nbsp;
+  <a href="#-windows-ou-android--laquelle-pour-quoi-">Windows ou Android ?</a> &nbsp;·&nbsp;
   <a href="#-pour-les-curieux">Pour les curieux</a> &nbsp;·&nbsp;
   <a href="#-un-exemple--les-horloges-damaury-et-de-camille">Un exemple</a>
 </p>
@@ -52,6 +52,28 @@ Une horloge à LED, c'est un petit ordinateur avec un écran de gros pixels. **A
 
 Ton horloge n'a pas encore AWTRIX NG ? Il s'installe avec un câble USB, en suivant [le guide officiel](https://blueforcer.github.io/awtrix-ng/) (en anglais). L'installation remplace le logiciel d'origine : le guide explique comment en garder une copie avant.
 
+## 🧩 Windows ou Android : laquelle pour quoi ?
+
+**Sur Windows, on crée. Sur Android, on pilote.** L'appli Windows fabrique les écrans de l'horloge et les range dedans. L'appli Android se sert de ce qui est déjà dans l'horloge : elle ne crée ni écran ni animation.
+
+| | 🖥️ Windows, l'atelier | 📱 Android, la télécommande |
+|---|:---:|:---:|
+| Créer des écrans et des horloges personnalisées | ✅ | — |
+| Ajouter ou dessiner des animations, convertir une vidéo | ✅ | — |
+| Choisir les couleurs, les effets lumineux et l'ordre des écrans | ✅ | — |
+| Suivre les résultats de foot et de F1 | ✅ | — |
+| Programmer des messages et choisir les horaires | ✅ | — |
+| Activer ou enlever ce qui est déjà dans l'horloge | ✅ | ✅ |
+| Envoyer un message | ✅ | ✅ parents |
+| Régler la luminosité | ✅ | ✅ |
+| Activer la nuit douce | ✅ avec ses horaires | ✅ parents, en un bouton |
+| Remettre comme au départ | ✅ | ✅ |
+| Commander plusieurs horloges d'un coup | — | ✅ parents |
+| Lancer un minuteur | Écran à créer, lancé avec le bouton de l'horloge | ✅ en un geste |
+| Accès séparés pour les parents et les enfants | — | ✅ |
+
+En pratique : on prépare l'horloge une fois sur l'ordinateur, puis toute la famille s'en sert depuis le téléphone. Une animation ou une horloge ajoutée sur Windows apparaît toute seule dans l'appli Android.
+
 ## ✨ L'appli Windows en images
 
 <p align="center">
@@ -74,7 +96,7 @@ Quatorze modèles prêts à l'emploi, à personnaliser : chiffres, couleurs, fon
   <img src="images/effets.gif" alt="Dix-huit effets lumineux animés, du feu de camp à la pluie de code" width="88%">
 </p>
 
-## 🚀 Tout ce qu'elle sait faire
+## 🚀 Tout ce que l'appli Windows sait faire
 
 | | |
 |---|---|
@@ -89,7 +111,7 @@ Quatorze modèles prêts à l'emploi, à personnaliser : chiffres, couleurs, fon
 
 ## 📱 L'appli Android, pour toute la famille
 
-L'appli Windows sert à tout préparer. L'appli Android, volontairement plus simple, sert **au quotidien** : trois écrans, de gros boutons, et ce que montre l'horloge en direct.
+Une télécommande pour **tous les jours**, volontairement simple : trois écrans, de gros boutons, et ce que montre l'horloge en direct.
 
 <p align="center">
   <img src="images/android.gif" alt="Trois téléphones : enlever une animation, envoyer « À table ! » aux deux horloges, lancer un minuteur de dix minutes" width="100%">
