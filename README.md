@@ -12,7 +12,8 @@
   <a href="#-la-vidéo"><b>Voir la vidéo</b></a> &nbsp;·&nbsp;
   <a href="#-premiers-pas">Premiers pas</a> &nbsp;·&nbsp;
   <a href="#-tout-ce-quelle-sait-faire">Tout ce qu'elle sait faire</a> &nbsp;·&nbsp;
-  <a href="#-pour-les-curieux">Pour les curieux</a>
+  <a href="#-pour-les-curieux">Pour les curieux</a> &nbsp;·&nbsp;
+  <a href="#-un-exemple--les-horloges-damaury-et-de-camille">Un exemple</a>
 </p>
 
 ---
@@ -95,6 +96,12 @@ src\compiler.cmd
 - **L'état de départ est retrouvé par le nom de l'horloge** (`AwtrixNG-Amaury`, `AwtrixNG-Camille`). Pour une autre horloge, on le choisit dans l'onglet Sauvegardes.
 - **Les résultats** viennent d'ESPN et de Jolpica, des services gratuits qui peuvent avoir du retard ou s'arrêter un jour.
 - **Les vidéos en ligne** utilisent un outil libre, téléchargé seulement si on l'active.
+
+## 💝 Un exemple : les horloges d'Amaury et de Camille
+
+Voilà ce que ça donne une fois les deux horloges préparées, chacune à l'image de la personne qui la reçoit.
+
+https://github.com/user-attachments/assets/79fc1e0e-9c80-4983-b560-d5efdc10d149
 
 ---
 
