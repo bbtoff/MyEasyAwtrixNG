@@ -1,0 +1,5 @@
+*.exe
+*.tmp
+*_tmp.*
+sauvegardes/
+hub.key
