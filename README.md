@@ -40,7 +40,7 @@ Quatorze modèles prêts à l'emploi, à personnaliser : chiffres, couleurs, fon
 
 ## 🌈 Dix-huit effets lumineux
 
-À afficher seuls ou derrière l'heure, avec onze palettes de couleurs et trois vitesses.
+À afficher seuls ou derrière l'heure, avec dix palettes de couleurs et trois vitesses.
 
 <p align="center">
   <img src="images/effets.gif" alt="Dix-huit effets lumineux animés, du feu de camp à la pluie de code" width="88%">
