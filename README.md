@@ -121,6 +121,14 @@ https://github.com/user-attachments/assets/db35693d-57f3-4b87-9e59-2324a7ab4fc9
 
 <p align="center"><sub>56 secondes pour voir tout ce que les parents peuvent faire, en musique.</sub></p>
 
+### Sur un vrai téléphone
+
+<p align="center">
+  <img src="images/android-telephone.png" alt="Quatre captures de l'appli : le choix des animations, À table envoyé aux deux horloges, les réglages du soir et l'accès d'un enfant" width="100%">
+</p>
+
+<p align="center"><sub>Captures prises sur un téléphone Android, reliées aux vraies horloges d'Amaury et de Camille.</sub></p>
+
 | | |
 |---|---|
 | 🖼️ **Choisir ce qui passe** | Un interrupteur par animation, et un appui sur son nom pour la voir tout de suite. |
