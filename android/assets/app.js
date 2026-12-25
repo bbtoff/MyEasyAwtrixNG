@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i),pause=ms=>new Promise(r=>setTimeout(r,ms)),V1='/api/v1/';
 function el(t,p,...k){const e=document.createElement(t);for(const n in p||{}){const v=p[n];if(n=='class')e.className=v;else if(n.startsWith('on'))e[n]=v;else if(n in e&&n!='list'&&!n.startsWith('aria'))e[n]=v;else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null));return e}
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},octets=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=t=>new TextEncoder().encode(t),dec=u=>new TextDecoder().decode(u);
-let ditT;function dit(t,mal){const d=$('dit');d.textContent=t;d.className='vu'+(mal?' mal':'');clearTimeout(ditT);ditT=setTimeout(()=>d.className='',mal?6000:3500)}
+let ditT;function dit(t,mal){const d=$('dit');d.textContent=t;d.className='vu'+(mal?' mal':'');clearTimeout(ditT);ditT=setTimeout(()=>d.className='',Math.max(mal?6000:3500,t.length*65))}
 class Souci extends Error{constructor(m,c){super(m);this.code=c}}
 // Chaque bouton : occupe pendant l'action, et une phrase claire si elle echoue
 function fait(b,f){return async()=>{if(b&&b.dataset.occupe)return;if(b)b.dataset.occupe=1;try{await f()}catch(e){if(!(e instanceof Souci))console.error(e);dit(e instanceof Souci?e.message:'Un imprévu est arrivé. Réessaie.',true)}finally{if(b)delete b.dataset.occupe}}}
@@ -249,7 +249,7 @@ function pSoir(moi){return charge(moi,async()=>{const v=visees(),R=await Promise
  const grand=(titre,quoi,f)=>async()=>{occupe++;let n=0;const p=el('p',{},'…');boite([el('h1',{},titre),p,el('p',{},'Laisse l\'appli ouverte.')]);const f0=ferme;ferme=()=>{};try{for(const h of quoi)if(await f(h,t=>p.textContent=t))n++}finally{occupe--;ferme=f0;ferme()}page();return n};
  return[...pannes,el('h2',{},'Luminosité : ',val),r,baisse?el('p',{},el('small',{},'La nuit douce est en cours : ce réglage vaut jusqu\'au matin.')):null,carte('S\'adapter à la lumière','de la pièce',sa),
  parents()?carte('Nuit douce','lumière basse de '+heure(lum[2])+' à '+heure(lum[3]),inter('Nuit douce',I.every(x=>regles(x.t).some(q=>q[0]=='lum'&&q[1]=='1')),async v=>{await tous(h=>nuit(h,v));dit(v?'Nuit douce activée.':'Nuit douce désactivée.')})):null,
- parents()?carte('Écran allumé',null,inter('Écran allumé',I.some(x=>x.d.power),async v=>{await tous(h=>dis(h,'PATCH','display',{power:v}));dit(v?'Écran allumé.':'Écran éteint.')})):null,
+ parents()?carte('Affichage','l\'horloge marche toujours quand il est coupé',inter('Affichage',I.some(x=>x.d.power),async v=>{await tous(h=>dis(h,'PATCH','display',{power:v}));dit(v?'Affichage rallumé.':'Affichage coupé, l\'horloge reste allumée. Pour le rallumer : ici, ou deux appuis rapides sur son bouton du milieu.')})):null,
  el('h2',{},'Minuteur sur l\'horloge'),el('div',{class:'grille'},...[5,10,20,30].map(m=>bouton(m+' min',async()=>{await tous(h=>lance(h,m));dit('Minuteur de '+m+' min lancé chez '+liste(l)+'.')}))),bouton('Arrêter le minuteur',async()=>{await tous(h=>retire(h,'MonMinuteur'));dit('Minuteur arrêté.')}),
  dep.length||avant.length?el('h2',{},'En cas de bêtise'):null,
  dep.length?bouton('Remettre comme au départ',async()=>{if(!await demande('Remettre comme au départ ?',lHorloge(dep)+' comme le jour du cadeau. Ce qui a été ajouté depuis sera retiré, mais tu pourras revenir en arrière.','Remettre comme au départ'))return;const n=await grand('Je remets tout en place',dep,(h,d)=>revient(h,depart(h),true,d))();dit(n?'C\'est comme au départ.':'C\'était déjà comme au départ.')}):null,

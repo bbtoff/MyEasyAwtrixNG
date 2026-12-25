@@ -161,7 +161,7 @@ https://github.com/user-attachments/assets/db35693d-57f3-4b87-9e59-2324a7ab4fc9
 | 🖼️ **Choisir ce qui passe** | Un interrupteur par animation, et un appui sur son nom pour la voir tout de suite. |
 | 💬 **Envoyer un message** | « À table ! », « Bravo ! », « Je t'aime »… en un geste, ou un mot écrit soi-même. Les messages tout prêts se modifient. |
 | ✨ **Attirer l'œil** | Flash, arc-en-ciel, chenille, vague ou cœurs juste avant le message, avec un petit son si on veut. |
-| 🌙 **Passer une nuit douce** | La lumière baisse le soir et remonte le matin. On peut aussi régler la luminosité ou éteindre l'écran. |
+| 🌙 **Passer une nuit douce** | La lumière baisse le soir et remonte le matin. On peut aussi régler la luminosité ou couper l'affichage. |
 | ⏲️ **Lancer un minuteur** | 5, 10, 20 ou 30 minutes affichées sur l'horloge, qui sonne à la fin, même téléphone éteint. |
 | ↩️ **Réparer une bêtise** | « Remettre comme au départ », et même « Revenir juste avant » si on a changé d'avis. |
 
@@ -172,11 +172,11 @@ https://github.com/user-attachments/assets/db35693d-57f3-4b87-9e59-2324a7ab4fc9
 | Horloges | Toutes, ensemble ou une par une | Seulement la sienne |
 | Animations, luminosité, minuteur, retour au départ | ✅ | ✅ |
 | Messages et effets | ✅ | — |
-| Nuit douce, écran éteint | ✅ | — |
+| Nuit douce, couper l'affichage | ✅ | — |
 
 Un code à 4 chiffres, choisi par les parents, est demandé pour quitter l'accès d'un enfant.
 
-**L'installer :** ouvre **MyEasyAwtrixNG-1.0.2.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
+**L'installer :** ouvre **MyEasyAwtrixNG-1.0.3.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
 
 ## 👟 Premiers pas, sur Windows
 
