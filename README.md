@@ -176,7 +176,7 @@ https://github.com/user-attachments/assets/db35693d-57f3-4b87-9e59-2324a7ab4fc9
 
 Un code à 4 chiffres, choisi par les parents, est demandé pour quitter l'accès d'un enfant.
 
-**L'installer :** ouvre **MyEasyAwtrixNG-1.0.4.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
+**L'installer :** ouvre **MyEasyAwtrixNG-1.0.7.apk** depuis la [dernière version](../../releases/latest) sur le téléphone (Android 7 ou plus récent). Android demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Le téléphone doit être sur le même Wi-Fi que l'horloge.
 
 ## 👟 Premiers pas, sur Windows
 
@@ -189,7 +189,7 @@ Un code à 4 chiffres, choisi par les parents, est demandé pour quitter l'accè
 Elle affiche **AP MODE** et attend qu'on lui donne le nouveau Wi-Fi. Une fiche à imprimer explique tout, étape par étape et en images : **[les fiches Wi-Fi d'Amaury et de Camille (PDF)](fiches/Fiches-Wi-Fi-Amaury-et-Camille.pdf)**. Pour une autre horloge, les étapes sont les mêmes, seul le nom du réseau à rejoindre change.
 
 > [!TIP]
-**Et les mises à jour ?** Depuis la 1.0.5, l'appli Windows regarde au lancement si une version plus récente est publiée ici, et la propose en haut de la fenêtre. Un clic sur **Mettre à jour** suffit, et rien ne s'installe sans ce clic.
+**Et les mises à jour ?** Depuis la 1.0.5, l'appli Windows regarde au lancement si une version plus récente est publiée ici, et la propose en haut de la fenêtre. Un clic sur **Mettre à jour** suffit, et rien ne s'installe sans ce clic. L'appli Android prévient aussi depuis la 1.0.7, mais elle n'installe rien elle-même : elle ouvre cette page, où l'on télécharge le nouvel APK.
 
 > Une bêtise ? Le bouton **Annuler** est toujours en haut à droite, et l'onglet **Sauvegardes** permet de tout **remettre comme au départ** en un clic.
 
@@ -214,7 +214,7 @@ src\compiler.cmd
 | [`video/`](video) | Les trois vidéos |
 | [`fiches/`](fiches) | Les fiches Wi-Fi à imprimer |
 
-- **L'appli Android ne parle qu'aux horloges de la maison.** Elle refuse les adresses d'Internet et les réglages importants de l'horloge (Wi-Fi, mise à jour, redémarrage).
+- **L'appli Android ne parle qu'aux horloges de la maison**, et à GitHub pour chercher ses mises à jour. Elle refuse les autres adresses d'Internet et les réglages importants de l'horloge (Wi-Fi, mise à jour, redémarrage).
 - **Tout vit dans l'horloge.** L'appli y dépose de petits programmes Berry : horloges, programmation et résultats continuent sans l'ordinateur.
 - **L'état de départ est retrouvé par le nom de l'horloge** (`AwtrixNG-Amaury`, `AwtrixNG-Camille`). Pour une autre horloge, on le choisit dans l'onglet Sauvegardes.
 - **Les résultats** viennent d'ESPN et de Jolpica, des services gratuits qui peuvent avoir du retard ou s'arrêter un jour.

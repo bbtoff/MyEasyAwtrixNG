@@ -192,7 +192,7 @@ async function revient(h,v,copie,dire){dire('Je regarde l\'horloge '+h.nom+'…'
  if(copie&&!Pont.ecrit('avant-'+h.uid,JSON.stringify({date:Date.now(),etat:n})))throw new Souci('Le téléphone n\'a plus de place pour une copie. Rien n\'a été changé.',0);
  await remet(h,v,n,dire);const r=ecarts(v,await etat(h));if(r.length)throw new Souci('Presque tout est revenu sur '+h.nom+', sauf : '+r.join(', ')+'. Tu peux recommencer.',0);return true}
 // ----- direct -----
-let ecranOK=true,tour=0;function visible(v){const a=ecranOK;ecranOK=v;if(v&&!a&&M.role){direct();if($('voile').hidden)page()}}
+let ecranOK=true,tour=0;function visible(v){const a=ecranOK;ecranOK=v;if(v)majAuto();if(v&&!a&&M.role){direct();if($('voile').hidden)page()}}
 function peins(c,p){const x=c.getContext('2d'),d=x.createImageData(c.width,c.height);for(let i=0;i<p.length;i++){const v=p[i];
   // l'horloge envoie de la lumiere : relever les tons sombres pour un ecran de telephone
   d.data.set([(v>>16&255),(v>>8&255),(v&255)].map(k=>Math.round(255*Math.pow(k/255,.75))).concat(255),i*4)}x.putImageData(d,0,0)}
@@ -203,6 +203,18 @@ let suivi=null;function avance(f,t){if(suivi)suivi(f/t)}
 async function cherche(){const r=await new Promise(ok=>{const id=++numero;attente[id]=ok;Pont.cherche(id)});if(r.code==-2)throw new Souci(WIFI,-2);const o=JSON.parse(dec(octets(r.corps))||'{}');return Object.keys(o).map(k=>{let d={};try{d=JSON.parse(o[k])}catch(e){}return{host:k,uid:String(d.uid||k),hote:d.hostname||k,nom:petitNom(d.hostname||k)}}).sort((a,b)=>a.nom.localeCompare(b.nom))}
 let enQuete=false;async function retrouve(seule){if(enQuete)return;enQuete=true;const auto=seule&&seule.uid;if(!auto)dit('Je recherche l\'horloge…');try{const l=await cherche();let n=0,change=false;for(const h of M.horloges){const t=l.find(x=>x.uid==h.uid);if(t){n++;if(t.host!=h.host)change=true;h.host=t.host;h.hote=t.hote;h.nom=t.nom;h.muet=0}}const manque=M.horloges.filter(h=>!l.some(x=>x.uid==h.uid));if(change)garde();
  if(auto){if(change&&!occupe&&$('voile').hidden){dit('Horloge retrouvée.');page()}}else if(!manque.length){dit(M.horloges.length>1?'Horloges retrouvées.':'Horloge retrouvée.');page()}else{dit(liste(manque)+(manque.length>1?' : introuvables':' : introuvable')+'. Vérifie que l\'horloge est allumée, et que ce téléphone est sur le même Wi-Fi.',true);if(n)page()}}catch(e){if(!auto)dit(e.message,true)}finally{enQuete=false}}
+// ----- mise a jour de l'appli : signalee seulement, l'appli n'installe rien -----
+const plusRecent=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!=(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
+const appelle=f=>new Promise(ok=>{const id=++numero;attente[id]=ok;f(id)});
+let maj=null,majTexte='',majVu=0;
+// Le numero vient du nom de l'APK : une version publiee pour Windows seulement n'est pas proposee
+async function majCherche(){const r=await appelle(id=>Pont.majFiche(id));let o=null;if(r.code==200)try{o=JSON.parse(dec(octets(r.corps)))}catch(e){}if(!o)throw new Souci('Impossible de vérifier. Regarde la connexion internet.',-1);majVu=Date.now();
+ for(const a of o.assets||[]){const n=/^MyEasyAwtrixNG-(\d+(?:\.\d+){1,2})\.apk$/.exec(a.name||'');if(n&&plusRecent(n[1],Pont.version()))return{v:n[1]}}return null}
+async function majAuto(){if(Date.now()-majVu<21600000)return;try{const m=await majCherche();if(m){maj=m;majTexte='';montreMaj()}}catch(e){}}
+function montreMaj(){const d=$('maj');d.hidden=!maj;if(!maj)return;d.replaceChildren(el('div',{role:'status'},majTexte||'La version '+maj.v+' de l\'appli est disponible.'));d.append(el('div',{class:'rang'},el('button',{class:'on',onclick:majPage},'Voir la page'),el('button',{onclick(){maj=null;montreMaj()}},'Plus tard')))}
+function majPage(){majTexte='Sur la page, télécharge MyEasyAwtrixNG-'+maj.v+'.apk puis ouvre-le. Tes réglages sont gardés.';montreMaj();Pont.majPage()}
+function majSansPage(){majTexte='Aucun navigateur sur ce téléphone. Va sur github.com/bbtoff/MyEasyAwtrixNG.';if(maj)montreMaj()}
+const carteMaj=()=>[el('h2',{},'L\'appli'),el('div',{class:'carte'},el('span',{class:'nom'},'MyEasyAwtrixNG',el('small',{},'Version '+Pont.version())),bouton('Mise à jour ?',async()=>{maj=await majCherche();majTexte='';montreMaj();dit(maj?'La version '+maj.v+' est disponible, en haut de l\'écran.':'Tu as la dernière version.')}))];
 // ----- boites -----
 let ferme=null;function boite(k,fin){$('boite').replaceChildren(...k);$('voile').hidden=false;ferme=()=>{$('voile').hidden=true;ferme=null;if(fin)fin()}}
 const demande=(titre,t,oui)=>new Promise(ok=>{let v=false;boite([el('h1',{},titre),el('p',{},t),el('button',{class:'go',onclick(){v=true;ferme()}},oui),el('button',{onclick(){ferme()}},'Ne rien faire')],()=>ok(v))});
@@ -259,7 +271,8 @@ function pSoir(moi){return charge(moi,async()=>{const v=visees(),R=await Promise
  el('h2',{},'Minuteur sur l\'horloge'),el('div',{class:'grille'},...[5,10,20,30].map(m=>bouton(m+' min',async()=>{await tous(h=>lance(h,m));dit('Minuteur de '+m+' min lancé chez '+liste(l)+'.')}))),bouton('Arrêter le minuteur',async()=>{await tous(h=>retire(h,'MonMinuteur'));dit('Minuteur arrêté.')}),
  dep.length||avant.length?el('h2',{},'En cas de bêtise'):null,
  dep.length?bouton('Remettre comme au départ',async()=>{if(!await demande('Remettre comme au départ ?',lHorloge(dep)+' comme le jour du cadeau. Ce qui a été ajouté depuis sera retiré, mais tu pourras revenir en arrière.','Remettre comme au départ'))return;const n=await grand('Je remets tout en place',dep,(h,d)=>revient(h,depart(h),true,d))();dit(n?'C\'est comme au départ.':'C\'était déjà comme au départ.')}):null,
- avant.length?bouton('Revenir juste avant',async()=>{if(!await demande('Revenir juste avant ?',lHorloge(avant)+' comme avant le dernier « Remettre comme au départ ».','Revenir juste avant'))return;await grand('Je reviens en arrière',avant,async(h,d)=>{const r=await revient(h,JSON.parse(Pont.lit('avant-'+h.uid)).etat,false,d);Pont.ecrit('avant-'+h.uid,'');return r})();dit('C\'est revenu comme avant.')}):null]})}
+ avant.length?bouton('Revenir juste avant',async()=>{if(!await demande('Revenir juste avant ?',lHorloge(avant)+' comme avant le dernier « Remettre comme au départ ».','Revenir juste avant'))return;await grand('Je reviens en arrière',avant,async(h,d)=>{const r=await revient(h,JSON.parse(Pont.lit('avant-'+h.uid)).etat,false,d);Pont.ecrit('avant-'+h.uid,'');return r})();dit('C\'est revenu comme avant.')}):null,...carteMaj()]})}
 $('voile').onclick=e=>{if(e.target==$('voile')&&ferme)ferme()};
 document.addEventListener('visibilitychange',()=>visible(!document.hidden));
 if(M.role&&M.horloges.length)page();else accueil();
+majAuto();

@@ -1,6 +1,7 @@
 package fr.myeasyawtrixng.app;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.net.*;
 import android.os.Bundle;
 import android.util.Base64;
@@ -47,6 +48,17 @@ public class MainActivity extends Activity {
     SocketFactory prises() throws IOException { Network n = maison(reseaux()); if (n == null) throw new IOException("wifi"); return n.getSocketFactory(); }
 
     class Pont {
+        @JavascriptInterface public String version() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "0"; } }
+        @JavascriptInterface public void majFiche(final int id) {
+            new Thread(new Runnable() { public void run() {
+                int code = -1; String r = ""; try { r = Base64.encodeToString(Maj.fiche(), Base64.NO_WRAP); code = 200; } catch (Exception e) { /* pas d'Internet */ }
+                js("fini(" + id + "," + code + ",'" + r + "')");
+            } }).start();
+        }
+        /** Ouvre la page des versions dans le navigateur. L'appli n'installe rien elle-meme. */
+        @JavascriptInterface public void majPage() {
+            runOnUiThread(new Runnable() { public void run() { try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(Maj.PAGE))); } catch (RuntimeException e) { js("majSansPage()"); } } });
+        }
         @JavascriptInterface public String lit(String nom) {
             try (InputStream i = new FileInputStream(fichier(nom))) { return texte(i); } catch (IOException e) { return null; }
         }
