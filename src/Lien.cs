@@ -47,7 +47,7 @@ namespace MonHorloge
             catch (OperationCanceledException) { throw new ClockException("Téléchargement annulé.", 0); }
             catch (HttpRequestException) { throw new ClockException("Impossible de récupérer l'outil de téléchargement. Vérifie la connexion internet.", 0); }
         }
-        static async Task Fetch(HttpClient h, string url, string sha, string dest, Action<string> say, CancellationToken stop)
+        public static async Task Fetch(HttpClient h, string url, string sha, string dest, Action<string> say, CancellationToken stop, string what = "Installation de l'outil de téléchargement")
         {
             var part = dest + ".part";
             try
@@ -55,7 +55,7 @@ namespace MonHorloge
                 using (var r = await h.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, stop))
                 {
                     r.EnsureSuccessStatusCode(); long total = r.Content.Headers.ContentLength ?? 0, got = 0; var b = new byte[81920]; int n, last = -1;
-                    using (var i = await r.Content.ReadAsStreamAsync()) using (var o = File.Create(part)) while ((n = await i.ReadAsync(b, 0, b.Length, stop)) > 0) { await o.WriteAsync(b, 0, n, stop); got += n; int p = total > 0 ? (int)(got * 100 / total) : 0; if (p != last) { last = p; say("Installation de l'outil de téléchargement… " + p + " %"); } }
+                    using (var i = await r.Content.ReadAsStreamAsync()) using (var o = File.Create(part)) while ((n = await i.ReadAsync(b, 0, b.Length, stop)) > 0) { await o.WriteAsync(b, 0, n, stop); got += n; int p = total > 0 ? (int)(got * 100 / total) : 0; if (p != last) { last = p; say(what + "… " + p + " %"); } }
                 }
                 var hash = await Task.Run(() => { using (var f = File.OpenRead(part)) using (var s = SHA256.Create()) return BitConverter.ToString(s.ComputeHash(f)).Replace("-", ""); });
                 if (!hash.Equals(sha, StringComparison.OrdinalIgnoreCase)) throw new ClockException("Le fichier reçu ne correspond pas à l'original : installation arrêtée par sécurité.", 0);

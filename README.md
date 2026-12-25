@@ -189,6 +189,8 @@ Un code à 4 chiffres, choisi par les parents, est demandé pour quitter l'accè
 Elle affiche **AP MODE** et attend qu'on lui donne le nouveau Wi-Fi. Une fiche à imprimer explique tout, étape par étape et en images : **[les fiches Wi-Fi d'Amaury et de Camille (PDF)](fiches/Fiches-Wi-Fi-Amaury-et-Camille.pdf)**. Pour une autre horloge, les étapes sont les mêmes, seul le nom du réseau à rejoindre change.
 
 > [!TIP]
+**Et les mises à jour ?** Depuis la 1.0.5, l'appli Windows regarde au lancement si une version plus récente est publiée ici, et la propose en haut de la fenêtre. Un clic sur **Mettre à jour** suffit, et rien ne s'installe sans ce clic.
+
 > Une bêtise ? Le bouton **Annuler** est toujours en haut à droite, et l'onglet **Sauvegardes** permet de tout **remettre comme au départ** en un clic.
 
 ## 🔧 Pour les curieux
